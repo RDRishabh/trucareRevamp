@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
+@theme {
+  --color-on-primary-fixed-variant: #005144;
+  --color-inverse-primary: #5adbc0;
+  --color-on-surface-variant: #3d4945;
+  --color-primary-fixed: #7af8db;
+  --color-error-container: #ffdad6;
+  --color-background: #f5fbf7;
+  --color-on-tertiary-container: #591303;
+  --color-on-tertiary-fixed: #3d0700;
+  --color-surface: #f5fbf7;
+  --color-slate-deep: #1A1F21;
+  --color-surface-variant: #dee4e0;
+  --color-on-surface: #171d1b;
+  --color-pure-white: #FFFFFF;
+  --color-inverse-surface: #2b3230;
+  --color-on-primary-container: #00342b;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-fixed-dim: #ffb4a3;
+  --color-outline: #6c7a75;
+  --color-on-secondary-container: #157163;
+  --color-surface-container-highest: #dee4e0;
+  --color-primary-container: #00a78e;
+  --color-on-secondary-fixed: #00201b;
+  --color-outline-variant: #bbcac4;
+  --color-on-error: #ffffff;
+  --color-tertiary-fixed: #ffdad2;
+  --color-medical-gray-dark: #E2E8E8;
+  --color-secondary: #066b5d;
+  --color-surface-container-lowest: #ffffff;
+  --color-success-teal: #00C9B1;
+  --color-primary-fixed-dim: #5adbc0;
+  --color-on-background: #171d1b;
+  --color-medical-gray: #F4F7F7;
+  --color-primary: #006b5a;
+  --color-on-primary: #ffffff;
+  --color-surface-dim: #d5dbd8;
+  --color-surface-container: #e9efec;
+  --color-surface-container-low: #eff5f1;
+  --color-on-error-container: #93000a;
+  --color-on-secondary: #ffffff;
+  --color-surface-container-high: #e3eae6;
+  --color-surface-tint: #006b5a;
+  --color-tertiary: #9b432e;
+  --color-tertiary-container: #df775e;
+  --color-on-secondary-fixed-variant: #005046;
+  --color-on-primary-fixed: #00201a;
+  --color-secondary-fixed: #a0f2e1;
+  --color-slate-muted: #333B3E;
+  --color-surface-bright: #f5fbf7;
+  --color-on-tertiary-fixed-variant: #7d2c19;
+  --color-inverse-on-surface: #ecf2ee;
+  --color-secondary-container: #a0f2e1;
+  --color-error: #ba1a1a;
+  --color-secondary-fixed-dim: #85d5c5;
+
+  /* Custom Spacing Rules */
+  --spacing-unit: 8px;
+  --spacing-gutter: 24px;
+  --spacing-margin-desktop: 80px;
+  --spacing-section-gap: 120px;
+  --spacing-margin-mobile: 20px;
+  --spacing-container-max: 1280px;
+
+  /* Border Radii */
+  --radius-DEFAULT: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
+
+  /* Custom Font Bindings mapped from next/font */
+  --font-hanken: var(--font-hanken);
+  --font-inter: var(--font-inter);
+  --font-mono-labs: var(--font-mono-labs);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-hanken: 'Hanken Grotesk', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-mono-labs: 'JetBrains Mono', monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+}
+
+/* Custom design utilities */
+.cinematic-shadow {
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.text-glow {
+  text-shadow: 0 0 15px rgba(0, 201, 177, 0.35);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-panel-dark {
+  background: rgba(26, 31, 33, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.form-input-minimal {
+  border: none;
+  border-bottom: 1px solid var(--color-medical-gray-dark);
+  background: transparent;
+  padding: 12px 0;
+  width: 100%;
+  transition: border-color 0.3s ease;
+}
+
+.form-input-minimal:focus {
+  outline: none;
+  border-bottom-color: var(--color-primary);
+  box-shadow: none;
+}
+
+/* Utility to overlay background colors easily */
+.backdrop-blur-nav {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Hover effects */
+.product-card-hover {
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.product-image-container {
+  transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.product-card-hover:hover .product-image-container {
+  transform: scale(1.03);
 }
